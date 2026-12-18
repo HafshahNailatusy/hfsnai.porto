@@ -1,0 +1,1275 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <script>
+    (function () {
+      try {
+        var savedTheme = localStorage.getItem("color-scheme");
+        if (savedTheme === "light" || savedTheme === "dark") {
+          document.querySelector('meta[name="color-scheme"]').setAttribute("content", savedTheme);
+          document.documentElement.dataset.theme = savedTheme;
+        }
+      } catch (e) {}
+    })();
+  </script>
+  <meta name="description" content="Landing page CV Hafshah Nailatusy Alfi Husni — Aspiring Junior Backend Developer, Mahasiswa Pendidikan Teknologi Informasi Universitas Brawijaya.">
+  <title>Hafshah Nailatusy Alfi Husni | Aspiring Junior Backend Developer</title>
+
+  <!-- Google Fonts: Wix Madefor Display, Instrument Sans, Red Hat Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Red+Hat+Mono:wght@500&family=Wix+Madefor+Display:wght@700;800&display=swap" rel="stylesheet">
+
+  <style>
+    /* ==========================================================================
+       1. VARIABEL WARNA & TIPOGRAFI (Junior Dev Portfolio Palette)
+       ========================================================================== */
+    :root {
+      color-scheme: light dark;
+
+      --color-bg: #fffbff;
+      --color-surface: #fffbff;
+      --color-surface-lowest: #ffffff;
+      --color-surface-low: #faeeef;
+      --color-surface-container: #ffecef;
+      --color-surface-high: #ffd9e0;
+      --color-surface-variant: #f2dee1;
+
+      --color-primary: #f9b4c4;
+      --color-on-primary: #350d1a;
+      --color-primary-container: #db99a9;
+      --color-on-primary-container: #350d1a;
+      --color-primary-soft: #ffecef;
+      --color-on-primary-soft: #4f222f;
+      --color-primary-ink: #693745;
+
+      --color-secondary: #a2d2ff;
+      --color-on-secondary: #001d32;
+      --color-secondary-container: #80b0db;
+      --color-on-secondary-container: #001d32;
+      --color-secondary-soft: #e7f2ff;
+      --color-on-secondary-soft: #003352;
+      --color-secondary-ink: #104a70;
+
+      --color-whatsapp: #15803d;
+      --color-on-whatsapp: #ffffff;
+      --color-whatsapp-hover: #006c1c;
+
+      --color-hero-start: #fffbff;
+      --color-hero-mid: #ffecef;
+      --color-hero-end: #e7f2ff;
+      --color-section-pink: #ffecef;
+      --color-featured-end: #ffecef;
+      --color-on-skip: #ffffff;
+
+      --color-text: #1f1a1b;
+      --color-text-muted: #514346;
+      --color-outline: #837376;
+      --color-outline-variant: #d5c2c5;
+
+      --font-heading: "Wix Madefor Display", system-ui, -apple-system, sans-serif;
+      --font-body: "Instrument Sans", system-ui, -apple-system, sans-serif;
+      --font-mono: "Red Hat Mono", ui-monospace, SFMono-Regular, monospace;
+
+      --radius-sm: 6px;
+      --radius-md: 12px;
+      --radius-lg: 16px;
+      --radius-pill: 9999px;
+
+      --container-max: 72rem;
+    }
+
+    :root:has(> head > meta[name="color-scheme"][content="light"]),
+    :root[data-theme="light"] {
+      color-scheme: light;
+    }
+
+    :root:has(> head > meta[name="color-scheme"][content="dark"]),
+    :root[data-theme="dark"] {
+      color-scheme: dark;
+
+      --color-bg: #1f1a1b;
+      --color-surface: #1f1a1b;
+      --color-surface-lowest: #1a1516;
+      --color-surface-low: #261e20;
+      --color-surface-container: #302628;
+      --color-surface-high: #3b3032;
+      --color-surface-variant: #514346;
+
+      --color-primary: #f9b4c4;
+      --color-on-primary: #350d1a;
+      --color-primary-container: #854e5d;
+      --color-on-primary-container: #ffecef;
+      --color-primary-soft: #854e5d;
+      --color-on-primary-soft: #ffecef;
+      --color-primary-ink: #f9b4c4;
+
+      --color-secondary: #a2d2ff;
+      --color-on-secondary: #001d32;
+      --color-secondary-container: #30628a;
+      --color-on-secondary-container: #e7f2ff;
+      --color-secondary-soft: #30628a;
+      --color-on-secondary-soft: #e7f2ff;
+      --color-secondary-ink: #a2d2ff;
+
+      --color-hero-start: #1f1a1b;
+      --color-hero-mid: #261e20;
+      --color-hero-end: #302628;
+      --color-section-pink: #261e20;
+      --color-featured-end: #302628;
+      --color-on-skip: #001d32;
+
+      --color-text: #ebe0e1;
+      --color-text-muted: #d5c2c5;
+      --color-outline: #9e8c8f;
+      --color-outline-variant: #514346;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) {
+        --color-bg: #1f1a1b;
+        --color-surface: #1f1a1b;
+        --color-surface-lowest: #1a1516;
+        --color-surface-low: #261e20;
+        --color-surface-container: #302628;
+        --color-surface-high: #3b3032;
+        --color-surface-variant: #514346;
+
+        --color-primary: #f9b4c4;
+        --color-on-primary: #350d1a;
+        --color-primary-container: #854e5d;
+        --color-on-primary-container: #ffecef;
+        --color-primary-soft: #854e5d;
+        --color-on-primary-soft: #ffecef;
+        --color-primary-ink: #f9b4c4;
+
+        --color-secondary: #a2d2ff;
+        --color-on-secondary: #001d32;
+        --color-secondary-container: #30628a;
+        --color-on-secondary-container: #e7f2ff;
+        --color-secondary-soft: #30628a;
+        --color-on-secondary-soft: #e7f2ff;
+        --color-secondary-ink: #a2d2ff;
+
+        --color-hero-start: #1f1a1b;
+        --color-hero-mid: #261e20;
+        --color-hero-end: #302628;
+        --color-section-pink: #261e20;
+        --color-featured-end: #302628;
+        --color-on-skip: #001d32;
+
+        --color-text: #ebe0e1;
+        --color-text-muted: #d5c2c5;
+        --color-outline: #9e8c8f;
+        --color-outline-variant: #514346;
+      }
+    }
+
+    /* ==========================================================================
+       2. RESET DASAR & AKSESIBILITAS
+       ========================================================================== */
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+
+      *,
+      *::before,
+      *::after {
+        transition-duration: 0.01ms !important;
+      }
+    }
+
+    body {
+      margin: 0;
+      font-family: var(--font-body);
+      font-size: 1rem;
+      line-height: 1.65;
+      color: var(--color-text);
+      background-color: var(--color-bg);
+    }
+
+    img {
+      display: block;
+      max-inline-size: 100%;
+      block-size: auto;
+    }
+
+    h1,
+    h2,
+    h3 {
+      margin-block: 0;
+      font-family: var(--font-heading);
+      line-height: 1.25;
+      color: var(--color-text);
+    }
+
+    p {
+      margin-block: 0;
+    }
+
+    ul {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    /* Indikator fokus jelas untuk pengguna keyboard */
+    :where(a, button):focus-visible {
+      outline: 3px solid var(--color-secondary-ink);
+      outline-offset: 3px;
+    }
+
+    /* Utilitas aksesibilitas untuk skip link */
+    .skip-link {
+      position: fixed;
+      inset-block-start: 0.75rem;
+      inset-inline-start: 0.75rem;
+      z-index: 100;
+      padding: 0.65rem 1rem;
+      border-radius: var(--radius-md);
+      background-color: var(--color-secondary-ink);
+      color: var(--color-on-skip);
+      font-weight: 600;
+      text-decoration: none;
+    }
+
+    .skip-link:not(:focus-within):not(:active) {
+      position: absolute;
+      inline-size: 1px;
+      block-size: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+      white-space: nowrap;
+    }
+
+    /* ==========================================================================
+       3. CONTAINER & TATA LETAK SECTION
+       ========================================================================== */
+    .container {
+      inline-size: min(100% - 2rem, var(--container-max));
+      margin-inline: auto;
+    }
+
+    .section {
+      padding-block: clamp(3.5rem, 6vw, 4rem);
+      scroll-margin-block-start: 4.5rem;
+    }
+
+    .section-tint-pink {
+      background-color: var(--color-section-pink);
+    }
+
+    .section-tint-blue {
+      background-color: var(--color-surface-low);
+    }
+
+    .section-header {
+      margin-block-end: 2rem;
+    }
+
+    .section-eyebrow {
+      display: inline-block;
+      margin-block-end: 0.5rem;
+      font-family: var(--font-mono);
+      font-size: 0.8125rem;
+      font-weight: 500;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--color-primary-ink);
+    }
+
+    .section-title {
+      font-size: clamp(1.75rem, 1.4rem + 1.5vw, 2.25rem);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    /* ==========================================================================
+       4. NAVBAR SEDERHANA
+       ========================================================================== */
+    .site-header {
+      position: sticky;
+      inset-block-start: 0;
+      z-index: 50;
+      background-color: var(--color-surface);
+      border-block-end: 1px solid var(--color-outline-variant);
+    }
+
+    .navbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem 1.5rem;
+      padding-block: 0.85rem;
+    }
+
+    .brand {
+      font-family: var(--font-heading);
+      font-size: 1.125rem;
+      font-weight: 700;
+      color: var(--color-text);
+      text-decoration: none;
+    }
+
+    .brand span {
+      color: var(--color-primary-ink);
+    }
+
+    .nav-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.5rem 1rem;
+    }
+
+    .nav-list {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.25rem 0.5rem;
+    }
+
+    .nav-link {
+      display: inline-flex;
+      align-items: center;
+      min-block-size: 2.5rem;
+      padding-inline: 0.85rem;
+      border-radius: var(--radius-pill);
+      font-size: 0.9375rem;
+      font-weight: 500;
+      color: var(--color-text-muted);
+      text-decoration: none;
+      transition: color 150ms ease-out, background-color 150ms ease-out;
+    }
+
+    .nav-link:hover {
+      color: var(--color-on-primary-soft);
+      background-color: var(--color-primary-soft);
+    }
+
+    .theme-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      min-block-size: 2.5rem;
+      padding: 0.4rem 0.9rem;
+      border: 1px solid var(--color-outline-variant);
+      border-radius: var(--radius-pill);
+      background-color: var(--color-surface-low);
+      color: var(--color-text);
+      font-family: var(--font-body);
+      font-size: 0.875rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 150ms ease-out, border-color 150ms ease-out, color 150ms ease-out;
+    }
+
+    .theme-toggle:hover {
+      background-color: var(--color-secondary-soft);
+      border-color: var(--color-secondary);
+      color: var(--color-on-secondary-soft);
+    }
+
+    .theme-toggle svg {
+      inline-size: 1rem;
+      block-size: 1rem;
+      flex-shrink: 0;
+    }
+
+    .theme-toggle svg[hidden] {
+      display: none;
+    }
+
+    /* ==========================================================================
+       5. HERO SECTION (Split Layout + Foto)
+       ========================================================================== */
+    .hero {
+      padding-block: clamp(3rem, 7vw, 5rem);
+      background: linear-gradient(135deg, var(--color-hero-start) 0%, var(--color-hero-mid) 55%, var(--color-hero-end) 100%);
+      border-block-end: 1px solid var(--color-outline-variant);
+      scroll-margin-block-start: 4.5rem;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      align-items: center;
+      gap: 2.5rem;
+    }
+
+    @media (min-width: 768px) {
+      .hero-grid {
+        grid-template-columns: 1.25fr 0.75fr;
+        gap: 3rem;
+      }
+    }
+
+    .hero-role {
+      display: inline-block;
+      margin-block-end: 0.85rem;
+      padding: 0.35rem 0.9rem;
+      border-radius: var(--radius-pill);
+      background-color: var(--color-secondary-soft);
+      border: 1px solid var(--color-secondary);
+      color: var(--color-on-secondary-soft);
+      font-family: var(--font-mono);
+      font-size: 0.8125rem;
+      font-weight: 500;
+      letter-spacing: 0.2px;
+    }
+
+    .hero-title {
+      margin-block-end: 1rem;
+      font-size: clamp(2rem, 1.3rem + 2.5vw, 3.25rem);
+      font-weight: 800;
+      line-height: 1.12;
+      letter-spacing: -0.025em;
+    }
+
+    .hero-tagline {
+      max-inline-size: 52ch;
+      margin-block-end: 1.75rem;
+      font-size: clamp(1rem, 0.95rem + 0.35vw, 1.125rem);
+      color: var(--color-text-muted);
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.85rem;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      min-block-size: 2.75rem;
+      padding: 0.65rem 1.4rem;
+      border: 1px solid transparent;
+      border-radius: var(--radius-pill);
+      font-family: var(--font-body);
+      font-size: 0.9375rem;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      transition: background-color 150ms ease-out, border-color 150ms ease-out, color 150ms ease-out, transform 150ms ease-out;
+    }
+
+    .btn-primary {
+      background-color: var(--color-primary);
+      color: var(--color-on-primary);
+    }
+
+    .btn-primary:hover {
+      background-color: var(--color-primary-container);
+      color: var(--color-on-primary-container);
+      transform: translateY(-1px);
+    }
+
+    .btn-secondary {
+      background-color: var(--color-secondary);
+      color: var(--color-on-secondary);
+    }
+
+    .btn-secondary:hover {
+      background-color: var(--color-secondary-container);
+      color: var(--color-on-secondary-container);
+      transform: translateY(-1px);
+    }
+
+    .btn-whatsapp {
+      background-color: var(--color-whatsapp);
+      color: var(--color-on-whatsapp);
+    }
+
+    .btn-whatsapp:hover {
+      background-color: var(--color-whatsapp-hover);
+      transform: translateY(-1px);
+    }
+
+    .hero-photo-wrap {
+      display: flex;
+      justify-content: center;
+    }
+
+    .hero-photo {
+      inline-size: min(100%, 19rem);
+      aspect-ratio: 1 / 1;
+      object-fit: cover;
+      border-radius: var(--radius-md);
+      border: 3px solid var(--color-surface-lowest);
+      outline: 1px solid var(--color-outline-variant);
+      background-color: var(--color-primary-soft);
+    }
+
+    /* ==========================================================================
+       6. ABOUT SECTION
+       ========================================================================== */
+    .about-card {
+      padding: clamp(1.5rem, 3vw, 2.25rem);
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--color-outline-variant);
+      border-inline-start: 4px solid var(--color-primary);
+      background-color: var(--color-surface-lowest);
+    }
+
+    .about-text {
+      max-inline-size: 72ch;
+      font-size: 1.05rem;
+      color: var(--color-text-muted);
+    }
+
+    /* ==========================================================================
+       7. SKILLS SECTION (Tag per Kategori)
+       ========================================================================== */
+    .skills-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.25rem;
+    }
+
+    @media (min-width: 640px) {
+      .skills-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    .skill-group {
+      padding: 1.5rem;
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--color-outline-variant);
+      background-color: var(--color-surface-lowest);
+    }
+
+    .skill-group-title {
+      margin-block-end: 1rem;
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--color-secondary-ink);
+    }
+
+    .tag-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      padding: 0.35rem 0.85rem;
+      border-radius: var(--radius-pill);
+      font-family: var(--font-mono);
+      font-size: 0.8125rem;
+      font-weight: 500;
+      letter-spacing: 0.2px;
+      background-color: var(--color-secondary-soft);
+      color: var(--color-on-secondary-soft);
+    }
+
+    .tag-pink {
+      background-color: var(--color-primary-soft);
+      color: var(--color-on-primary-soft);
+    }
+
+    /* ==========================================================================
+       8. PROJECTS SECTION (Grid 5 Kartu Dinamis)
+       ========================================================================== */
+    .projects-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.5rem;
+    }
+
+    @media (min-width: 640px) {
+      .projects-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (min-width: 1024px) {
+      .projects-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    .project-card {
+      display: flex;
+      flex-direction: column;
+      padding: 1.5rem;
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--color-outline-variant);
+      background-color: var(--color-surface-lowest);
+      transition: transform 150ms ease-out, border-color 150ms ease-out, background-color 150ms ease-out;
+    }
+
+    .project-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--color-primary-container);
+    }
+
+    .project-card-featured {
+      border-color: var(--color-primary);
+      background: linear-gradient(180deg, var(--color-surface-lowest) 0%, var(--color-featured-end) 100%);
+    }
+
+    .project-badge {
+      align-self: flex-start;
+      margin-block-end: 0.75rem;
+      padding: 0.25rem 0.7rem;
+      border-radius: var(--radius-pill);
+      background-color: var(--color-primary);
+      color: var(--color-on-primary);
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      font-weight: 500;
+      letter-spacing: 0.2px;
+    }
+
+    .project-title {
+      margin-block-end: 0.65rem;
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--color-text);
+    }
+
+    .project-description {
+      margin-block-end: 1.25rem;
+      font-size: 0.95rem;
+      color: var(--color-text-muted);
+    }
+
+    .project-stack {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      margin-block-end: 1.35rem;
+    }
+
+    .project-footer {
+      margin-block-start: auto;
+      padding-block-start: 0.5rem;
+    }
+
+    .project-link {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-block-size: 2.5rem;
+      padding: 0.45rem 1.1rem;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--color-secondary);
+      background-color: var(--color-secondary-soft);
+      color: var(--color-on-secondary-soft);
+      font-size: 0.875rem;
+      font-weight: 600;
+      text-decoration: none;
+      transition: background-color 150ms ease-out, border-color 150ms ease-out, color 150ms ease-out;
+    }
+
+    .project-link:hover {
+      background-color: var(--color-secondary);
+      border-color: var(--color-secondary-container);
+      color: var(--color-on-secondary);
+    }
+
+    .project-link-placeholder {
+      border-style: dashed;
+      border-color: var(--color-outline);
+      background-color: var(--color-surface-low);
+      color: var(--color-text-muted);
+    }
+
+    .project-link-placeholder:hover {
+      background-color: var(--color-surface-variant);
+      border-color: var(--color-outline);
+      color: var(--color-text);
+    }
+
+    /* ==========================================================================
+       9. CONTACT SECTION & FOOTER
+       ========================================================================== */
+    .contact-box {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 1.5rem;
+      padding: clamp(1.75rem, 4vw, 2.75rem);
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--color-outline-variant);
+      background-color: var(--color-surface-lowest);
+    }
+
+    .contact-text {
+      max-inline-size: 56ch;
+      font-size: 1.05rem;
+      color: var(--color-text-muted);
+    }
+
+    .contact-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.85rem;
+    }
+
+    .contact-form {
+      display: grid;
+      gap: 1rem;
+      inline-size: 100%;
+      max-inline-size: 36rem;
+    }
+
+    .form-field {
+      display: grid;
+      gap: 0.4rem;
+    }
+
+    .form-label {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--color-text);
+    }
+
+    .form-input,
+    .form-textarea {
+      inline-size: 100%;
+      padding: 0.65rem 0.9rem;
+      border: 1px solid var(--color-outline-variant);
+      border-radius: var(--radius-md);
+      background-color: var(--color-surface);
+      color: var(--color-text);
+      font-family: var(--font-body);
+      font-size: 0.95rem;
+      line-height: 1.5;
+      transition: border-color 150ms ease-out;
+    }
+
+    .form-input:focus,
+    .form-textarea:focus {
+      outline: 2px solid var(--color-secondary-ink);
+      outline-offset: 1px;
+      border-color: var(--color-secondary-ink);
+    }
+
+    .form-textarea {
+      resize: vertical;
+      min-block-size: 5.5rem;
+    }
+
+    .form-status {
+      min-block-size: 1.25rem;
+      font-size: 0.875rem;
+      font-weight: 500;
+      color: var(--color-primary-ink);
+    }
+
+    .site-footer {
+      padding-block: 1.75rem;
+      border-block-start: 1px solid var(--color-outline-variant);
+      text-align: center;
+      font-size: 0.875rem;
+      color: var(--color-text-muted);
+      background-color: var(--color-surface);
+    }
+  </style>
+</head>
+<body>
+  <!-- Skip link untuk navigasi keyboard -->
+  <a class="skip-link" href="#main-content">Lewati ke konten utama</a>
+
+  <!-- Navbar Sederhana -->
+  <header class="site-header">
+    <div class="container navbar">
+      <a class="brand" href="#home">Hafshah<span>.</span></a>
+      <div class="nav-controls">
+        <nav aria-label="Navigasi Utama">
+          <ul class="nav-list">
+            <li><a class="nav-link" href="#home">Home</a></li>
+            <li><a class="nav-link" href="#about">About</a></li>
+            <li><a class="nav-link" href="#skills">Skills</a></li>
+            <li><a class="nav-link" href="#projects">Projects</a></li>
+            <li><a class="nav-link" href="#contact">Contact</a></li>
+          </ul>
+        </nav>
+        <button id="theme-toggle" class="theme-toggle" type="button">
+          <svg class="theme-icon-moon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>
+          </svg>
+          <svg class="theme-icon-sun" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" hidden>
+            <circle cx="12" cy="12" r="4"/>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
+          </svg>
+          <span class="theme-label">Mode Gelap</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <!-- 1. Hero: Split Layout + Foto -->
+    <section id="home" class="hero">
+      <div class="container hero-grid">
+        <div>
+          <span class="hero-role">Aspiring Junior Backend Developer</span>
+          <h1 class="hero-title">Hafshah Nailatusy Alfi Husni</h1>
+          <p class="hero-tagline" lang="en">
+            Building practical digital solutions through backend development.
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#projects">Lihat Project</a>
+            <a class="btn btn-secondary" href="#contact">Hubungi Saya</a>
+          </div>
+        </div>
+
+        <div class="hero-photo-wrap">
+          <!--
+            FOTO PROFIL:
+            Jika ingin memakai foto asli, ganti atribut src di bawah ini dengan nama file foto Anda
+            (pastikan file foto juga diunggah ke folder yang sama), misalnya: src="foto-profil.jpg"
+          -->
+          <img
+            class="hero-photo"
+            src="data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 400'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%23FFECEF'/%3E%3Cstop offset='100%25' stop-color='%23E7F2FF'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='400' height='400' fill='url(%23g)'/%3E%3Ccircle cx='200' cy='165' r='74' fill='%23F9B4C4' fill-opacity='0.75'/%3E%3Ctext x='200' y='182' text-anchor='middle' font-family='sans-serif' font-size='52' font-weight='800' fill='%23350D1A'%3EHN%3C/text%3E%3Crect x='95' y='265' width='210' height='46' rx='23' fill='%23A2D2FF' fill-opacity='0.85'/%3E%3Ctext x='200' y='294' text-anchor='middle' font-family='sans-serif' font-size='18' font-weight='700' fill='%23001D32'%3EBackend Developer%3C/text%3E%3C/svg%3E"
+            alt="Ilustrasi profil Hafshah Nailatusy Alfi Husni"
+            width="304"
+            height="304"
+            fetchpriority="high"
+          >
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. About -->
+    <section id="about" class="section">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow">Tentang Saya</span>
+          <h2 class="section-title">About</h2>
+        </div>
+
+        <div class="about-card">
+          <p class="about-text">
+            Saya merupakan mahasiswa Pendidikan Teknologi Informasi di Universitas Brawijaya yang memiliki minat pada software development, khususnya backend development. Saya sedang mengembangkan kemampuan dalam JavaScript, Node.js, REST API, Laravel, dan SQL melalui pembelajaran serta pengerjaan proyek. Saya tertarik membangun aplikasi yang terstruktur, fungsional, dan dapat memberikan solusi terhadap kebutuhan pengguna.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Skills -->
+    <section id="skills" class="section section-tint-blue">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow">Kompetensi Teknis</span>
+          <h2 class="section-title">Skills</h2>
+        </div>
+
+        <div class="skills-grid">
+          <div class="skill-group">
+            <h3 class="skill-group-title">Backend Development</h3>
+            <ul class="tag-list">
+              <li class="tag tag-pink">JavaScript</li>
+              <li class="tag tag-pink">Node.js</li>
+              <li class="tag tag-pink">Express.js</li>
+              <li class="tag tag-pink">Laravel</li>
+              <li class="tag tag-pink">REST API</li>
+            </ul>
+          </div>
+
+          <div class="skill-group">
+            <h3 class="skill-group-title">Database</h3>
+            <ul class="tag-list">
+              <li class="tag">SQL</li>
+              <li class="tag">MySQL</li>
+            </ul>
+          </div>
+
+          <div class="skill-group">
+            <h3 class="skill-group-title">Tools</h3>
+            <ul class="tag-list">
+              <li class="tag">Git</li>
+              <li class="tag">GitHub</li>
+              <li class="tag">Postman</li>
+              <li class="tag">VS Code</li>
+            </ul>
+          </div>
+
+          <div class="skill-group">
+            <h3 class="skill-group-title">Supporting Skills</h3>
+            <ul class="tag-list">
+              <li class="tag tag-pink">Basic UI/UX Design</li>
+              <li class="tag tag-pink">HTML</li>
+              <li class="tag tag-pink">CSS</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Projects (Diisi secara dinamis oleh JavaScript) -->
+    <section id="projects" class="section">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow">Portofolio</span>
+          <h2 class="section-title">Projects</h2>
+        </div>
+
+        <div id="projects-container" class="projects-grid"></div>
+      </div>
+    </section>
+
+    <!-- 5. Contact -->
+    <section id="contact" class="section section-tint-pink">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow">Mari Terhubung</span>
+          <h2 class="section-title">Contact Me</h2>
+        </div>
+
+        <div class="contact-box">
+          <p class="contact-text" lang="en">
+            Interested in working together or discussing a project? Feel free to reach out!
+          </p>
+
+          <!-- Interaksi 2: Form ke WhatsApp -->
+          <form id="whatsapp-form" class="contact-form" novalidate>
+            <div class="form-field">
+              <label class="form-label" for="sender-name">Nama</label>
+              <input
+                class="form-input"
+                id="sender-name"
+                name="name"
+                type="text"
+                autocomplete="name"
+                placeholder="Nama Anda"
+                required
+              >
+            </div>
+
+            <div class="form-field">
+              <label class="form-label" for="sender-topic">Kebutuhan / Topik</label>
+              <input
+                class="form-input"
+                id="sender-topic"
+                name="topic"
+                type="text"
+                placeholder="Misalnya: Pembuatan REST API atau Kerja Sama Proyek"
+                required
+              >
+            </div>
+
+            <div class="form-field">
+              <label class="form-label" for="sender-message">Pesan</label>
+              <textarea
+                class="form-textarea"
+                id="sender-message"
+                name="message"
+                placeholder="Ceritakan singkat kebutuhan proyek atau diskusi Anda..."
+                required
+              ></textarea>
+            </div>
+
+            <p id="form-status" class="form-status" role="status" aria-live="polite"></p>
+
+            <div class="contact-actions">
+              <button class="btn btn-whatsapp" type="submit">
+                Kirim ke WhatsApp
+              </button>
+              <a
+                class="btn btn-secondary"
+                href="https://www.linkedin.com/in/hafshahnailatusy/"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                LinkedIn
+              </a>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>Hafshah Nailatusy Alfi Husni &mdash; Aspiring Junior Backend Developer</p>
+    </div>
+  </footer>
+
+  <script>
+
+    // Konfigurasi proyek pilihan: mengambil data live dari GitHub API
+    // lalu melengkapinya dengan judul, deskripsi, tech, dan penanda highlight.
+    const GITHUB_REPOS_URL = "https://api.github.com/users/HafshahNailatusy/repos?per_page=100&sort=updated";
+
+    const featuredReposConfig = {
+      FindyourPath: {
+        title: "FindYourPath — Career Planning & Self-Development Platform",
+        description:
+          "Platform web untuk membantu mahasiswa merencanakan karier dan memantau perkembangan kompetensi secara terarah. Mendukung pengelolaan tujuan, proyek, pencapaian, dan career plan menggunakan Laravel serta database MySQL.",
+        tech: ["PHP", "Laravel", "MySQL", "HTML", "CSS", "JavaScript"],
+        featured: true,
+        order: 1
+      },
+      "tst-project": {
+        title: "Manajemen Tugas",
+        description:
+          "Sistem backend untuk platform pengelolaan tugas yang mendukung pencatatan dan pengorganisasian aktivitas secara terstruktur. Dibangun menggunakan Laravel dan MySQL untuk menjaga konsistensi penyimpanan serta pengelolaan data.",
+        tech: ["PHP", "Laravel", "MySQL"],
+        featured: true,
+        order: 2
+      },
+      "Kantin-Backend": {
+        title: "Online Canteen Ordering API",
+        description:
+          "Layanan backend untuk aplikasi pemesanan makanan kantin yang dirancang agar alur pemesanan berjalan terstruktur. Mendukung pengelolaan akun multi-peran (pengguna, pemilik kantin, dan admin) serta pembaruan status pesanan.",
+        tech: ["JavaScript", "Node.js"],
+        featured: true,
+        order: 3
+      },
+      "E-Book": {
+        title: "E-book Purchase REST API",
+        description:
+          "REST API untuk platform pembelian e-book yang menangani proses autentikasi pengguna dan akses data secara aman. Menyediakan endpoint terstruktur untuk mengelola katalog buku serta alur transaksi pembelian.",
+        tech: ["JavaScript", "Node.js", "React.js"],
+        featured: false,
+        order: 4
+      },
+      "Operasional-Kantin---order.in": {
+        title: "ORDER.IN — Canteen Operational Web",
+        description:
+          "Aplikasi web yang dirancang untuk mempermudah pengelolaan operasional harian dan pencatatan kasir di lingkungan kantin. Membantu proses transaksi menjadi lebih rapi, cepat, dan mudah dipantau.",
+        tech: ["JavaScript", "HTML", "CSS"],
+        featured: false,
+        order: 5
+      },
+      "PETALE-E-Commerce": {
+        title: "PETALÉ",
+        description:
+          "Aplikasi web e-commerce untuk toko fashion yang menghadirkan katalog produk digital secara rapi dan mudah diakses. Membantu pelanggan menelusuri koleksi serta menemukan pakaian favorit mereka dengan lebih praktis.",
+        tech: ["HTML", "CSS", "JavaScript", "React.js"],
+        featured: false,
+        order: 6
+      }
+    };
+
+    // Data cadangan jika API GitHub sedang offline atau terkena rate limit
+    const fallbackProjects = Object.entries(featuredReposConfig).map(([repoName, config]) => ({
+      name: repoName,
+      description: config.description,
+      tech: config.tech,
+      html_url: `https://github.com/HafshahNailatusy/${repoName}`
+    }));
+
+    // 1 fungsi renderCard untuk membuat HTML satu kartu proyek
+    function renderCard(project) {
+      const config = featuredReposConfig[project.name] || {};
+      const title = config.title || project.name || "Untitled Project";
+      const description = project.description || config.description || "Repositori proyek di GitHub.";
+      const link = project.html_url || "#";
+      const isFeatured = Boolean(config.featured);
+
+      const mergedTech = new Set([
+        ...(Array.isArray(config.tech) ? config.tech : []),
+        ...(Array.isArray(project.topics) ? project.topics : []),
+        ...(Array.isArray(project.tech) ? project.tech : [])
+      ]);
+      if (mergedTech.size === 0 && project.language) {
+        mergedTech.add(project.language);
+      }
+      const techList = mergedTech.size > 0 ? Array.from(mergedTech) : ["GitHub Repository"];
+
+      const stackTags = techList
+        .map((tech) => `<li class="tag">${tech}</li>`)
+        .join("");
+
+      const githubLinkMarkup =
+        link === "#"
+          ? `<a class="project-link project-link-placeholder" href="#" aria-label="Link GitHub belum tersedia untuk ${title}">GitHub (Placeholder)</a>`
+          : `<a class="project-link" href="${link}" target="_blank" rel="noopener noreferrer" aria-label="Lihat repositori GitHub ${title}">Lihat di GitHub</a>`;
+
+      return `
+        <article class="project-card ${isFeatured ? "project-card-featured" : ""}">
+          ${isFeatured ? '<span class="project-badge">Proyek Unggulan</span>' : ""}
+          <h3 class="project-title">${title}</h3>
+          <p class="project-description">${description}</p>
+          <ul class="project-stack" aria-label="Teknologi yang digunakan">
+            ${stackTags}
+          </ul>
+          <div class="project-footer">
+            ${githubLinkMarkup}
+          </div>
+        </article>
+      `;
+    }
+
+    function renderProjects(projectList) {
+      const container = document.getElementById("projects-container");
+      if (!container) return;
+
+      container.innerHTML = projectList.map(renderCard).join("");
+    }
+
+    async function loadProjectsFromGitHub() {
+      // Tampilkan data cadangan lebih dulu agar halaman langsung terisi cepat
+      renderProjects(fallbackProjects);
+
+      try {
+        const response = await fetch(GITHUB_REPOS_URL);
+        if (!response.ok) return;
+
+        const repos = await response.json();
+        if (!Array.isArray(repos)) return;
+
+        const selectedRepos = repos
+          .filter((repo) => Object.prototype.hasOwnProperty.call(featuredReposConfig, repo.name))
+          .sort((a, b) => featuredReposConfig[a.name].order - featuredReposConfig[b.name].order);
+
+        if (selectedRepos.length > 0) {
+          renderProjects(selectedRepos);
+        }
+      } catch {
+        // Tetap gunakan fallbackProjects jika offline atau fetch gagal
+      }
+    }
+
+    loadProjectsFromGitHub();
+
+    // ========================================================================
+    // INTERAKSI 2: FORM KE WHATSAPP
+    // ========================================================================
+    const WHATSAPP_NUMBER = "6282138612368";
+    const whatsappForm = document.getElementById("whatsapp-form");
+    const formStatus = document.getElementById("form-status");
+
+    if (whatsappForm) {
+      whatsappForm.addEventListener("submit", (event) => {
+        event.preventDefault();
+
+        const nameInput = document.getElementById("sender-name");
+        const topicInput = document.getElementById("sender-topic");
+        const messageInput = document.getElementById("sender-message");
+
+        const senderName = nameInput ? nameInput.value.trim() : "";
+        const senderTopic = topicInput ? topicInput.value.trim() : "";
+        const senderMessage = messageInput ? messageInput.value.trim() : "";
+
+        if (!senderName || !senderTopic || !senderMessage) {
+          if (formStatus) {
+            formStatus.textContent = "Mohon lengkapi nama, topik, dan pesan terlebih dahulu.";
+          }
+          if (!senderName && nameInput) nameInput.focus();
+          else if (!senderTopic && topicInput) topicInput.focus();
+          else if (messageInput) messageInput.focus();
+          return;
+        }
+
+        const text =
+          `Halo Hafshah, saya ${senderName}.\n` +
+          `Topik: ${senderTopic}\n\n` +
+          `${senderMessage}`;
+
+        const whatsappUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}`;
+        if (formStatus) {
+          formStatus.textContent = "Membuka WhatsApp dengan pesan Anda...";
+        }
+
+        window.open(whatsappUrl, "_blank", "noopener,noreferrer");
+      });
+    }
+
+    // ========================================================================
+    // DARK MODE TOGGLE (Vanilla JS + localStorage)
+    // ========================================================================
+    const THEME_STORAGE_KEY = "color-scheme";
+    const themeToggleBtn = document.getElementById("theme-toggle");
+    const colorSchemeMeta = document.querySelector('meta[name="color-scheme"]');
+    const systemDarkQuery = window.matchMedia("(prefers-color-scheme: dark)");
+
+    function getSavedTheme() {
+      try {
+        const value = localStorage.getItem(THEME_STORAGE_KEY);
+        return value === "light" || value === "dark" ? value : null;
+      } catch {
+        return null;
+      }
+    }
+
+    function getResolvedTheme() {
+      const saved = getSavedTheme();
+      if (saved) return saved;
+      return systemDarkQuery.matches ? "dark" : "light";
+    }
+
+    function applyTheme(theme) {
+      const resolved = theme || getResolvedTheme();
+
+      if (theme === "light" || theme === "dark") {
+        document.documentElement.dataset.theme = theme;
+        if (colorSchemeMeta) colorSchemeMeta.setAttribute("content", theme);
+      } else {
+        delete document.documentElement.dataset.theme;
+        if (colorSchemeMeta) colorSchemeMeta.setAttribute("content", "light dark");
+      }
+
+      if (themeToggleBtn) {
+        const isDark = resolved === "dark";
+        const moonIcon = themeToggleBtn.querySelector(".theme-icon-moon");
+        const sunIcon = themeToggleBtn.querySelector(".theme-icon-sun");
+        const label = themeToggleBtn.querySelector(".theme-label");
+
+        if (moonIcon) moonIcon.hidden = isDark;
+        if (sunIcon) sunIcon.hidden = !isDark;
+        if (label) label.textContent = isDark ? "Mode Terang" : "Mode Gelap";
+      }
+    }
+
+    // Sinkronkan tampilan tombol dengan tema awal saat halaman selesai dimuat
+    applyTheme(getSavedTheme());
+
+    if (themeToggleBtn) {
+      themeToggleBtn.addEventListener("click", () => {
+        const currentTheme = getResolvedTheme();
+        const nextTheme = currentTheme === "dark" ? "light" : "dark";
+
+        try {
+          localStorage.setItem(THEME_STORAGE_KEY, nextTheme);
+        } catch {
+          // Abaikan jika penyimpanan diblokir, tema tetap diterapkan di sesi ini
+        }
+
+        applyTheme(nextTheme);
+      });
+    }
+
+    // Perbarui jika preferensi OS berubah saat pengguna belum menyimpan pilihan manual
+    systemDarkQuery.addEventListener("change", () => {
+      if (!getSavedTheme()) {
+        applyTheme(null);
+      }
+    });
+
+    // Sinkronkan jika pengguna mengubah tema di tab browser lain
+    window.addEventListener("storage", (event) => {
+      if (event.key === THEME_STORAGE_KEY) {
+        applyTheme(getSavedTheme());
+      }
+    });
+  </script>
+</body>
+</html>
