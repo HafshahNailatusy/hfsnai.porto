@@ -303,19 +303,26 @@
        ========================================================================== */
     .site-header {
       position: sticky;
-      inset-block-start: 0;
+      inset-block-start: 1rem;
       z-index: 50;
-      background-color: var(--color-surface);
-      border-block-end: 1px solid var(--color-outline-variant);
+      padding-inline: 1rem;
+      pointer-events: none;
     }
 
     .navbar {
+      pointer-events: auto;
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
       gap: 0.75rem 1.5rem;
-      padding-block: 0.85rem;
+      padding: 0.65rem 1.25rem;
+      background-color: color-mix(in srgb, var(--color-surface) 90%, transparent);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid var(--color-outline-variant);
+      border-radius: var(--radius-pill);
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
     }
 
     .brand {
@@ -663,6 +670,10 @@
     }
 
     .project-footer {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.75rem;
       margin-block-start: auto;
       padding-block-start: 0.5rem;
     }
@@ -1055,6 +1066,7 @@
         description:
           "Aplikasi web e-commerce untuk toko fashion yang menghadirkan katalog produk digital secara rapi dan mudah diakses. Membantu pelanggan menelusuri koleksi serta menemukan pakaian favorit mereka dengan lebih praktis.",
         tech: ["HTML", "CSS", "JavaScript", "React.js"],
+        liveUrl: "https://petale-wheat.vercel.app/",
         featured: false,
         order: 6
       }
@@ -1095,6 +1107,10 @@
           ? `<a class="project-link project-link-placeholder" href="#" aria-label="Link GitHub belum tersedia untuk ${title}">GitHub (Placeholder)</a>`
           : `<a class="project-link" href="${link}" target="_blank" rel="noopener noreferrer" aria-label="Lihat repositori GitHub ${title}">Lihat di GitHub</a>`;
 
+      const liveLinkMarkup = config.liveUrl
+        ? `<a class="project-link" href="${config.liveUrl}" target="_blank" rel="noopener noreferrer" aria-label="Kunjungi website ${title}">Kunjungi</a>`
+        : "";
+
       return `
         <article class="project-card ${isFeatured ? "project-card-featured" : ""}">
           ${isFeatured ? '<span class="project-badge">Proyek Unggulan</span>' : ""}
@@ -1105,6 +1121,7 @@
           </ul>
           <div class="project-footer">
             ${githubLinkMarkup}
+            ${liveLinkMarkup}
           </div>
         </article>
       `;
